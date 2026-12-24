@@ -21,7 +21,7 @@ import_group:
       make_base: TRUE
     - id: omo
     - id: ecocore
-      use_base: TRUE
+      use_variant: base
     - id: to
       make_base: TRUE
     - id: chebi
@@ -34,9 +34,9 @@ import_group:
       base_iris:
         - http://purl.obolibrary.org/obo/NCBITaxon_
     - id: envo
-      use_base: TRUE
+      use_variant: base
     - id: go
-      use_base: TRUE
+      use_variant: base
     - id: ncit
       is_large: TRUE
       make_base: TRUE
@@ -45,7 +45,7 @@ import_group:
       mirror_from: https://edamontology.org/EDAM_1.25.owl
       module_type: custom
     - id: pato
-      use_base: TRUE
+      use_variant: base
       module_type: custom
     - id: mesh
       mirror_from: https://raw.githubusercontent.com/cmungall/mesh2owl/master/mesh-obo.obo
@@ -55,8 +55,11 @@ import_group:
       module_type: custom
     
 robot_java_args: '-Xmx20G'
-robot_report:
-  release_reports: TRUE
-  ensure_owl2dl_profile: FALSE
+robot:
+  report:
+    release_reports: TRUE
+    ensure_owl2dl_profile: FALSE
+manage_import_declarations: false
+public_release: github
 documentation:
   documentation_system: mkdocs
